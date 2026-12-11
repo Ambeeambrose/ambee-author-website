@@ -1,4 +1,3 @@
-
 {
   "heroTitle": "Ambee Ambrose",
   "heroSubtitle": "Award-Winning Storyteller of Crime, Drama and Human Truth",
@@ -21,7 +20,7 @@
     },
     {
       "title": "Betrayal of Brothers",
-      "cover": "/css/images/book-covers/BOB.jpg",
+      "cover": "/images/uploads/bob-cover.jpg",
       "learnMore": "betrayal-of-brothers.html",
       "amazonLink": "https://www.amazon.com/dp/B0CW1896QP"
     },
