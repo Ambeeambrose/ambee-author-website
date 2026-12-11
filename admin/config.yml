@@ -11,6 +11,7 @@ publish_mode: editorial_workflow
 
 collections:
 
+  
   # --------------------
   # HOMEPAGE
   # --------------------
@@ -35,6 +36,7 @@ collections:
               - { label: "Book Title", name: "title", widget: "string" }
               - { label: "Book Cover", name: "cover", widget: "image" }
               - { label: "Learn More Link", name: "learnMore", widget: "string" }
+              - { label: "Amazon Link", name: "amazonLink", widget: "string" }
 
   # --------------------
   # ABOUT ME

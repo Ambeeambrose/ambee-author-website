@@ -1,3 +1,4 @@
+
 {
   "heroTitle": "Ambee Ambrose",
   "heroSubtitle": "Award-Winning Storyteller of Crime, Drama and Human Truth",
@@ -9,37 +10,44 @@
     {
       "title": "When Love Goes Wrong",
       "cover": "/css/images/book-covers/WLGOESWAM.JPG",
-      "learnMore": "when-love-goes-wrong.html"
+      "learnMore": "when-love-goes-wrong.html",
+      "amazonLink": "https://www.amazon.com/dp/B0G6J9FLNJ"
     },
     {
       "title": "Blood Under Contract",
       "cover": "/css/images/book-covers/BUC.jpg",
-      "learnMore": "blood-under-contract.html"
+      "learnMore": "blood-under-contract.html",
+      "amazonLink": "https://www.amazon.com/dp/B0GN34S1FH"
     },
     {
       "title": "Betrayal of Brothers",
       "cover": "/css/images/book-covers/BOB.jpg",
-      "learnMore": "betrayal-of-brothers.html"
+      "learnMore": "betrayal-of-brothers.html",
+      "amazonLink": "https://www.amazon.com/dp/B0CW1896QP"
     },
     {
       "title": "The Mark Beneath the Diamond",
       "cover": "/css/images/book-covers/TMBTD.jpg",
-      "learnMore": "the-mark-beneath-the-diamond.html"
+      "learnMore": "the-mark-beneath-the-diamond.html",
+      "amazonLink": "https://www.amazon.com/dp/B0GHPLTDRL"
     },
     {
       "title": "The Shadow of Truth",
       "cover": "/css/images/book-covers/TSOT.jpg",
-      "learnMore": "the-shadow-of-truth.html"
+      "learnMore": "the-shadow-of-truth.html",
+      "amazonLink": "https://www.amazon.com/dp/B0GFCPB7MQ"
     },
     {
       "title": "The Price of a Dream",
       "cover": "/images/uploads/price-of-a-dream.jpg",
-      "learnMore": "the-price-of-a-dream.html"
+      "learnMore": "the-price-of-a-dream.html",
+      "amazonLink": "https://www.amazon.com/dp/B0GFY8MLN3"
     },
     {
       "title": "Child Abuse: The Story of Busy Parents",
       "cover": "/css/images/book-covers/CABP.jpg",
-      "learnMore": "child-abuse.html"
+      "learnMore": "child-abuse.html",
+      "amazonLink": "https://www.amazon.com/dp/B0G58FDBKH"
     }
   ]
 }
