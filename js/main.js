@@ -151,24 +151,44 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 });
 
-// Load Individual Book content from books folder
+// Load Individual Book content and cover from books folder
 document.addEventListener("DOMContentLoaded", async () => {
     const bookSlug = document.body.dataset.book;
     const bookDescription = document.getElementById("bookFullDescription");
-    if (!bookSlug || !bookDescription) {
+    const bookCover = document.getElementById("bookCover");
+
+    if (!bookSlug) {
         return;
     }
+
     try {
         const response = await fetch(`data/books/${bookSlug}.json`);
+
         if (!response.ok) {
             throw new Error(`Unable to load ${bookSlug}.json`);
         }
+
         const book = await response.json();
-        bookDescription.innerHTML = book.full_description
-            .replace(/\n\n/g, "<br><br>")
-            .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+        // Update Book Cover
+        if (bookCover && book.cover) {
+            bookCover.src = book.cover;
+            bookCover.alt = book.title || "Book Cover";
+        }
+
+        // Update Full Book Description
+        if (bookDescription && book.full_description) {
+            bookDescription.innerHTML = book.full_description
+                .replace(/\n\n/g, "<br><br>")
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+        }
+
     } catch (error) {
         console.error("Unable to load book data:", error);
-        bookDescription.innerHTML = `<p>Unable to load the book description at this time.</p>`;
+
+        if (bookDescription) {
+            bookDescription.innerHTML =
+                `<p>Unable to load the book description at this time.</p>`;
+        }
     }
 });
