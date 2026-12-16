@@ -1,0 +1,31 @@
+
+{
+  "heading": "Reader Ratings",
+  "intro": "Genuine reader ratings collected from Amazon.",
+  "reviews": [
+    {
+      "title": "Child Abuse: The Story of Busy Parents",
+      "rating": 4.5,
+      "count": 3,
+      "comments": [
+        {
+          "reviewer": "Sample Reader",
+          "date": "",
+          "comment": "Sample comment: This book explores important family issues and offers readers plenty to reflect on."
+        }
+      ]
+    },
+    {
+      "title": "The Mark Beneath the Diamond",
+      "rating": 3,
+      "count": 1,
+      "comments": [
+        {
+          "reviewer": "Sample Reader",
+          "date": "",
+          "comment": "Sample comment: An engaging story with an interesting plot and memorable characters."
+        }
+      ]
+    }
+  ]
+}

@@ -192,3 +192,146 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 });
+
+
+// Load Reviewer Ratings from reviews.json
+document.addEventListener("DOMContentLoaded", async () => {
+    const reviewsContainer = document.getElementById("reviewsContainer");
+
+    if (!reviewsContainer) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/data/reviews.json");
+
+        if (!response.ok) {
+            throw new Error("Unable to load reviews.json");
+        }
+
+        const data = await response.json();
+
+        const heading = document.getElementById("reviewsHeading");
+        const intro = document.getElementById("reviewsIntro");
+
+        if (heading) {
+            heading.textContent = data.heading;
+        }
+
+        if (intro) {
+            intro.textContent = data.intro;
+        }
+
+        reviewsContainer.innerHTML = "";
+
+        data.reviews.forEach(review => {
+            const card = document.createElement("div");
+            card.className = "review-card";
+
+            const title = document.createElement("h3");
+            title.textContent = review.title;
+
+            const stars = document.createElement("div");
+            stars.className = "stars";
+
+            const fullStars = Math.floor(review.rating);
+            const hasHalfStar = review.rating % 1 !== 0;
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+            stars.textContent =
+                "★".repeat(fullStars) +
+                (hasHalfStar ? "½" : "") +
+                "☆".repeat(emptyStars);
+
+            const ratingText = document.createElement("p");
+            const strong = document.createElement("strong");
+            strong.textContent = `${review.rating} out of 5 stars`;
+            ratingText.appendChild(strong);
+
+            const countText = document.createElement("p");
+            countText.textContent =
+                `Based on ${review.count} reader ${review.count === 1 ? "rating" : "ratings"}.`;
+
+                let commentsSection = null;
+                // Display Reader Comments
+if (review.comments && review.comments.length > 0) {
+    commentsSection = document.createElement("div");
+    commentsSection.className = "reader-comments";
+
+    const commentsHeading = document.createElement("h4");
+    commentsHeading.textContent = "Reader Comments";
+    commentsSection.appendChild(commentsHeading);
+
+    review.comments.forEach(comment => {
+        const commentBox = document.createElement("div");
+        commentBox.className = "reader-comment";
+
+        const commentText = document.createElement("p");
+        commentText.textContent = comment.comment;
+        commentBox.appendChild(commentText);
+
+        if (comment.reviewer) {
+            const reviewer = document.createElement("strong");
+            reviewer.textContent = comment.reviewer;
+            commentBox.appendChild(reviewer);
+        }
+
+        if (comment.date) {
+            const date = document.createElement("small");
+            date.textContent = comment.date;
+            commentBox.appendChild(date);
+        }
+
+        commentsSection.appendChild(commentBox);
+    });
+
+   }
+
+            card.appendChild(title);
+            card.appendChild(stars);
+            card.appendChild(ratingText);
+            card.appendChild(countText);
+if (commentsSection) {
+    card.appendChild(commentsSection);
+}
+            reviewsContainer.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Unable to load Reviewer Ratings:", error);
+        reviewsContainer.textContent =
+            "Unable to load reader ratings at this time.";
+    }
+});
+
+
+// Load Contact Page content from contact.json
+document.addEventListener("DOMContentLoaded", async () => {
+    const contactHeading = document.getElementById("contactHeading");
+    const contactIntro = document.getElementById("contactIntro");
+
+    if (!contactHeading && !contactIntro) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/data/contact.json");
+
+        if (!response.ok) {
+            throw new Error("Unable to load contact.json");
+        }
+
+        const data = await response.json();
+
+        if (contactHeading && data.heading) {
+            contactHeading.textContent = data.heading;
+        }
+
+        if (contactIntro && data.intro) {
+            contactIntro.textContent = data.intro;
+        }
+
+    } catch (error) {
+        console.error("Unable to load Contact Page content:", error);
+    }
+});

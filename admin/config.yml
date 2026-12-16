@@ -138,3 +138,49 @@ collections:
                 options:
                   - Published
                   - Draft
+
+
+  # --------------------
+  # REVIEWER RATINGS
+  # --------------------
+  - name: "reviews"
+    label: "⭐ Reviewer Ratings"
+    files:
+      - file: "data/reviews.json"
+        label: "Reviewer Ratings"
+        name: "reviews"
+        fields:
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Introduction", name: "intro", widget: "text" }
+
+          - label: "Book Ratings"
+            name: "reviews"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Book Title", name: "title", widget: "string" }
+              - { label: "Star Rating", name: "rating", widget: "number", value_type: "float", min: 0, max: 5, step: 0.5 }
+              - { label: "Number of Reader Ratings", name: "count", widget: "number", value_type: "int", min: 0 }
+
+              - label: "Reader Comments"
+                name: "comments"
+                widget: "list"
+                summary: "{{fields.reviewer}}"
+                fields:
+                  - { label: "Reviewer Name", name: "reviewer", widget: "string", required: false }
+                  - { label: "Review Date", name: "date", widget: "string", required: false }
+                  - { label: "Comment", name: "comment", widget: "text" }
+
+
+  # --------------------
+  # CONTACT PAGE
+  # --------------------
+  - name: "contact"
+    label: "✉️ Contact Page"
+    files:
+      - file: "data/contact.json"
+        label: "Contact Page"
+        name: "contact"
+        fields:
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Introduction", name: "intro", widget: "text" }
