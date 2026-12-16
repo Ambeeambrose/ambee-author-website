@@ -2,7 +2,7 @@ local_backend: false
 
 backend:
   name: git-gateway
-  branch: main
+  branch: testing-cms
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
